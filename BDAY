@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+  background-size: 800% 800%;
+  animation: bgAnimation 10s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+@keyframes bgAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+h1 {
+  font-size: 60px;
+  color: white;
+  text-align: center;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff, 0 0 20px #ff4da6; }
+  to { text-shadow: 0 0 20px #fff, 0 0 40px #ff1493; }
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  font-size: 40px;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Happy Birthday 🎉</h1>
+
+<script>
+function createBalloon() {
+  const balloon = document.createElement("div");
+  balloon.classList.add("balloon");
+  balloon.innerHTML = "🎈";
+  balloon.style.left = Math.random() * 100 + "vw";
+  balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+  document.body.appendChild(balloon);
+
+  setTimeout(() => balloon.remove(), 8000);
+}
+
+setInterval(createBalloon, 500);
+</script>
+
+</body>
+</html>
